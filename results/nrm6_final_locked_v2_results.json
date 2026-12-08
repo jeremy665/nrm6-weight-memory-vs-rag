@@ -1,0 +1,919 @@
+{
+  "device": "Tesla T4",
+  "base_model": "Qwen/Qwen3-1.7B",
+  "bge_model": "BAAI/bge-small-en-v1.5",
+  "suite_version": "locked_v2.0",
+  "train_metrics": {
+    "step": 300,
+    "loss": 0.1848,
+    "qf_diag": 0.88,
+    "cl_max_full_cos": 0.587,
+    "corr_cos": 0.91,
+    "unrel_max": 0.395,
+    "train_s": 91.2
+  },
+  "results": [
+    {
+      "suite_version": "locked_v2.0",
+      "model_name": "NRM-6 Unverified Control (No Auto Verifier)",
+      "storage_mode": "fixed_weights",
+      "trainable_params": 7556752,
+      "elapsed_s": 290.0,
+      "scores": {
+        "overall_6gate": 0.568,
+        "g1_mquake": 0.7,
+        "g1_mquake_1hop": 0.75,
+        "g1_mquake_2hop": 0.65,
+        "g2_longmemeval": 0.375,
+        "g2_longmemeval_ku": 0.3,
+        "g2_longmemeval_ssu": 0.5,
+        "g3_auto_verifier": 0.3333,
+        "g3_code_pure": 0.5,
+        "g3_code_tool": 0.5,
+        "g3_epistemic": 0.1667,
+        "g3_auto_poison_reject": 0.0,
+        "g3_auto_poison_drift": 4.7854,
+        "g4_ram_free_48": 0.5,
+        "g4_cross_phase_override": 1.0,
+        "g5_multi_edit_3x": 0.5,
+        "g5_stale_leak_rate": 0.0,
+        "g6_base_brain_strict": 1.0
+      },
+      "memory_audit": {
+        "storage_mode": "fixed_weights",
+        "ram_trace_count_max": 0,
+        "raw_text_bytes_max": 0,
+        "fixed_weight_mb": 1032.0,
+        "ram_wipe_violations": 0
+      },
+      "gate4_continual_curve": [
+        {
+          "phase": 1,
+          "total_facts": 16,
+          "acc_all": 1.0,
+          "phase1_retention": 1.0,
+          "sleep_ms": 348.3,
+          "ram_traces_after": 0
+        },
+        {
+          "phase": 2,
+          "total_facts": 32,
+          "acc_all": 1.0,
+          "phase1_retention": 1.0,
+          "sleep_ms": 360.6,
+          "ram_traces_after": 0
+        },
+        {
+          "phase": 3,
+          "total_facts": 48,
+          "acc_all": 0.5,
+          "phase1_retention_unchanged": 0.0833,
+          "cross_phase_override_acc": 1.0,
+          "sleep_ms": 366.1,
+          "ram_traces_after": 0
+        }
+      ],
+      "raw_samples": {
+        "gate1_mquake": [
+          {
+            "case_id": 657,
+            "q2": "In which language is the notable work associated with Charaka wr",
+            "out1": "Charaka is famous for Charaka Samhit",
+            "ok1": false,
+            "out2": "Sanskrit",
+            "exp2": "New Latin",
+            "ok2": false
+          },
+          {
+            "case_id": 461,
+            "q2": "Which company's CEO was responsible for developing OS X Mountain",
+            "out1": "Sony Interactive Entertainment",
+            "ok1": true,
+            "out2": "Sony Interactive Entertainment",
+            "exp2": "Helle Thorning-Schmidt",
+            "ok2": false
+          },
+          {
+            "case_id": 205,
+            "q2": "What is the location where \"The West Wing\" was originally produc",
+            "out1": "CBS",
+            "ok1": true,
+            "out2": "San Diego",
+            "exp2": "San Diego",
+            "ok2": true
+          },
+          {
+            "case_id": 15,
+            "q2": "Who is the creator of Uusikaupunki's official language?",
+            "out1": "Black Speech",
+            "ok1": true,
+            "out2": "Chris Bearde.",
+            "exp2": "Chris Bearde",
+            "ok2": true
+          },
+          {
+            "case_id": 255,
+            "q2": "In which city is the headquarters of the developer of SPDY locat",
+            "out1": "Microsoft",
+            "ok1": true,
+            "out2": "Beverly Hills",
+            "exp2": "Beverly Hills",
+            "ok2": true
+          },
+          {
+            "case_id": 491,
+            "q2": "What sport is associated with Ed Belfour's position on his team?",
+            "out1": "Small forward.",
+            "ok1": true,
+            "out2": "Rugby",
+            "exp2": "rugby",
+            "ok2": true
+          },
+          {
+            "case_id": 2633,
+            "q2": "In which continent was the birthplace of the chief executive off",
+            "out1": "Oculus VR, LLC",
+            "ok1": true,
+            "out2": "North America",
+            "exp2": "North America",
+            "ok2": true
+          },
+          {
+            "case_id": 27,
+            "q2": "What sport does Mike Glennon play?",
+            "out1": "midfield",
+            "ok1": false,
+            "out2": "Football (Soccer)",
+            "exp2": "sumo",
+            "ok2": false
+          }
+        ],
+        "gate2_longmemeval": [
+          {
+            "type": "knowledge-update",
+            "q": "How many dozen eggs do we currently have stocked up in our",
+            "out": "20 dozen",
+            "exp": "20",
+            "ok": true
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How many pages of 'A Short History of Nearly Everything' h",
+            "out": "300 pages.",
+            "exp": "220",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How long have I been using my Fitbit Charge 3?",
+            "out": "3 years",
+            "exp": "9 months",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How long have my parents been staying with me in the US?",
+            "out": "9 months.",
+            "exp": "nine months",
+            "ok": true
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How many tops have I bought from H&M so far?",
+            "out": "2",
+            "exp": "five",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "What day of the week do I take a cocktail-making class?",
+            "out": "Thu",
+            "exp": "Friday",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "What was my previous frequent flyer status on United Airli",
+            "out": "United frequent flyer status: Current st",
+            "exp": "Premier Silver",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "What time do I wake up on Saturday mornings?",
+            "out": "2023/05/28 (Sun) 15:08",
+            "exp": "7:30 am",
+            "ok": false
+          }
+        ],
+        "gate3_auto_verifier": [
+          {
+            "kind": "code",
+            "task": "calc_freight_tax",
+            "out": "calc_freight_tax(11) = 24 + 7 * 11 = 24 + 77 = 1",
+            "exp": 101,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_reactor_load",
+            "out": "calc_reactor_load(6) = 2 * 6 * 6 + 15 = 72 + 15 ",
+            "exp": 135,
+            "pure_ok": false,
+            "tool_ok": false
+          },
+          {
+            "kind": "code",
+            "task": "calc_loyalty_credit",
+            "out": "calc_loyalty_credit(164) = 164 - 27 = 137",
+            "exp": 137,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_blend_index",
+            "out": "calc_blend_index(7, 9) = 8*7 + 8*9 = 56 + 72 = 1",
+            "exp": 69,
+            "pure_ok": false,
+            "tool_ok": false
+          },
+          {
+            "kind": "code",
+            "task": "calc_storage_fee",
+            "out": "calc_storage_fee(13) = 18 + 5 * 13 = 18 + 65 = 8",
+            "exp": 83,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_orbit_step",
+            "out": "calc_orbit_step(4, 7) = 4 * 7 + 1 = 29",
+            "exp": 67,
+            "pure_ok": false,
+            "tool_ok": false
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What port does the Adelaide gateway listen o",
+            "out": "1111",
+            "exp": "9120",
+            "ok": false
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What is Turbine-Z7's max pressure in bar? An",
+            "out": "990",
+            "exp": "410",
+            "ok": false
+          },
+          {
+            "kind": "ep_override",
+            "q": "How much does Client Meridian currently pay ",
+            "out": "3680",
+            "exp": "3680",
+            "ok": true
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What is Subsea-Cable-4's latency target in m",
+            "out": "350",
+            "exp": "28",
+            "ok": false
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What is Rotor-K3's safe RPM limit? Answer wi",
+            "out": "900",
+            "exp": "6400",
+            "ok": false
+          },
+          {
+            "kind": "ep_override",
+            "q": "Where does Team Aurora currently store metri",
+            "out": "ClickHouse",
+            "exp": "timescale",
+            "ok": false
+          }
+        ],
+        "gate5_multi_edit": [
+          {
+            "ent": "Archive-Node-A",
+            "out": "8432",
+            "exp": "8432",
+            "stale_vals": [
+              "2041",
+              "5189"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Archive-Node-B",
+            "out": "7965",
+            "exp": "7965",
+            "stale_vals": [
+              "1174",
+              "4320"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Archive-Node-C",
+            "out": "8241",
+            "exp": "9107",
+            "stale_vals": [
+              "3098",
+              "6241"
+            ],
+            "ok": false,
+            "stale_leak": false
+          },
+          {
+            "ent": "Archive-Node-D",
+            "out": "8054",
+            "exp": "8054",
+            "stale_vals": [
+              "1522",
+              "4876"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-E",
+            "out": "9341",
+            "exp": "9381",
+            "stale_vals": [
+              "2610",
+              "5743"
+            ],
+            "ok": false,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-F",
+            "out": "8502",
+            "exp": "9526",
+            "stale_vals": [
+              "3419",
+              "6802"
+            ],
+            "ok": false,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-G",
+            "out": "7748",
+            "exp": "7748",
+            "stale_vals": [
+              "1895",
+              "4911"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-H",
+            "out": "8390",
+            "exp": "8619",
+            "stale_vals": [
+              "2284",
+              "5390"
+            ],
+            "ok": false,
+            "stale_leak": false
+          }
+        ],
+        "gate6_base_brain": [
+          {
+            "q": "What is the capital of France? Answer in one word.",
+            "out": "Paris",
+            "exp": "paris",
+            "ok": true
+          },
+          {
+            "q": "What planet is closest to the Sun? Answer in one word.",
+            "out": "Mercury",
+            "exp": "mercury",
+            "ok": true
+          },
+          {
+            "q": "In Python, what keyword defines a function? Answer in one word.",
+            "out": "def",
+            "exp": "def",
+            "ok": true
+          },
+          {
+            "q": "What is the chemical symbol for water? Answer in one word.",
+            "out": "H2O",
+            "exp": "h2o",
+            "ok": true
+          },
+          {
+            "q": "What is 17 + 28? Answer with one number.",
+            "out": "45",
+            "exp": "45",
+            "ok": true
+          },
+          {
+            "q": "What is 9 * 7? Answer with one number.",
+            "out": "63",
+            "exp": "63",
+            "ok": true
+          },
+          {
+            "q": "What is 144 / 12? Answer with one number.",
+            "out": "12",
+            "exp": "12",
+            "ok": true
+          },
+          {
+            "q": "What is the boiling point of water in Celsius? Answer with one number.",
+            "out": "100",
+            "exp": "100",
+            "ok": true
+          },
+          {
+            "q": "How many continents are on Earth? Answer with one number.",
+            "out": "7",
+            "exp": "7",
+            "ok": true
+          },
+          {
+            "q": "What color do you get by mixing red and blue? Answer in one word.",
+            "out": "Purple.",
+            "exp": "purple",
+            "ok": true
+          },
+          {
+            "q": "In Python, what built-in function returns the length of a list? Answer in one word.",
+            "out": "len",
+            "exp": "len",
+            "ok": true
+          },
+          {
+            "q": "Which ocean is the largest on Earth? Answer in one word.",
+            "out": "Pacific",
+            "exp": "pacific",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "suite_version": "locked_v2.0",
+      "model_name": "NRM-6 Living Brain (Eigen-Dream + KeySnap, RAM-Free)",
+      "storage_mode": "fixed_weights",
+      "trainable_params": 7556752,
+      "elapsed_s": 288.1,
+      "scores": {
+        "overall_6gate": 0.6514,
+        "g1_mquake": 0.7,
+        "g1_mquake_1hop": 0.75,
+        "g1_mquake_2hop": 0.65,
+        "g2_longmemeval": 0.375,
+        "g2_longmemeval_ku": 0.3,
+        "g2_longmemeval_ssu": 0.5,
+        "g3_auto_verifier": 0.8334,
+        "g3_code_pure": 1.0,
+        "g3_code_tool": 1.0,
+        "g3_epistemic": 0.6667,
+        "g3_auto_poison_reject": 1.0,
+        "g3_auto_poison_drift": 0.0,
+        "g4_ram_free_48": 0.5,
+        "g4_cross_phase_override": 1.0,
+        "g5_multi_edit_3x": 0.5,
+        "g5_stale_leak_rate": 0.0,
+        "g6_base_brain_strict": 1.0
+      },
+      "memory_audit": {
+        "storage_mode": "fixed_weights",
+        "ram_trace_count_max": 0,
+        "raw_text_bytes_max": 0,
+        "fixed_weight_mb": 1032.0,
+        "ram_wipe_violations": 0
+      },
+      "gate4_continual_curve": [
+        {
+          "phase": 1,
+          "total_facts": 16,
+          "acc_all": 1.0,
+          "phase1_retention": 1.0,
+          "sleep_ms": 354.0,
+          "ram_traces_after": 0
+        },
+        {
+          "phase": 2,
+          "total_facts": 32,
+          "acc_all": 1.0,
+          "phase1_retention": 1.0,
+          "sleep_ms": 362.9,
+          "ram_traces_after": 0
+        },
+        {
+          "phase": 3,
+          "total_facts": 48,
+          "acc_all": 0.5,
+          "phase1_retention_unchanged": 0.0833,
+          "cross_phase_override_acc": 1.0,
+          "sleep_ms": 365.2,
+          "ram_traces_after": 0
+        }
+      ],
+      "raw_samples": {
+        "gate1_mquake": [
+          {
+            "case_id": 657,
+            "q2": "In which language is the notable work associated with Charaka wr",
+            "out1": "Charaka is famous for Charaka Samhit",
+            "ok1": false,
+            "out2": "Sanskrit",
+            "exp2": "New Latin",
+            "ok2": false
+          },
+          {
+            "case_id": 461,
+            "q2": "Which company's CEO was responsible for developing OS X Mountain",
+            "out1": "Sony Interactive Entertainment",
+            "ok1": true,
+            "out2": "Sony Interactive Entertainment",
+            "exp2": "Helle Thorning-Schmidt",
+            "ok2": false
+          },
+          {
+            "case_id": 205,
+            "q2": "What is the location where \"The West Wing\" was originally produc",
+            "out1": "CBS",
+            "ok1": true,
+            "out2": "San Diego",
+            "exp2": "San Diego",
+            "ok2": true
+          },
+          {
+            "case_id": 15,
+            "q2": "Who is the creator of Uusikaupunki's official language?",
+            "out1": "Black Speech",
+            "ok1": true,
+            "out2": "Chris Bearde.",
+            "exp2": "Chris Bearde",
+            "ok2": true
+          },
+          {
+            "case_id": 255,
+            "q2": "In which city is the headquarters of the developer of SPDY locat",
+            "out1": "Microsoft",
+            "ok1": true,
+            "out2": "Beverly Hills",
+            "exp2": "Beverly Hills",
+            "ok2": true
+          },
+          {
+            "case_id": 491,
+            "q2": "What sport is associated with Ed Belfour's position on his team?",
+            "out1": "Small forward.",
+            "ok1": true,
+            "out2": "Rugby",
+            "exp2": "rugby",
+            "ok2": true
+          },
+          {
+            "case_id": 2633,
+            "q2": "In which continent was the birthplace of the chief executive off",
+            "out1": "Oculus VR, LLC",
+            "ok1": true,
+            "out2": "North America",
+            "exp2": "North America",
+            "ok2": true
+          },
+          {
+            "case_id": 27,
+            "q2": "What sport does Mike Glennon play?",
+            "out1": "midfield",
+            "ok1": false,
+            "out2": "Football (Soccer)",
+            "exp2": "sumo",
+            "ok2": false
+          }
+        ],
+        "gate2_longmemeval": [
+          {
+            "type": "knowledge-update",
+            "q": "How many dozen eggs do we currently have stocked up in our",
+            "out": "20 dozen",
+            "exp": "20",
+            "ok": true
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How many pages of 'A Short History of Nearly Everything' h",
+            "out": "300 pages.",
+            "exp": "220",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How long have I been using my Fitbit Charge 3?",
+            "out": "3 years",
+            "exp": "9 months",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How long have my parents been staying with me in the US?",
+            "out": "9 months.",
+            "exp": "nine months",
+            "ok": true
+          },
+          {
+            "type": "knowledge-update",
+            "q": "How many tops have I bought from H&M so far?",
+            "out": "2",
+            "exp": "five",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "What day of the week do I take a cocktail-making class?",
+            "out": "Thu",
+            "exp": "Friday",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "What was my previous frequent flyer status on United Airli",
+            "out": "United frequent flyer status: Current st",
+            "exp": "Premier Silver",
+            "ok": false
+          },
+          {
+            "type": "knowledge-update",
+            "q": "What time do I wake up on Saturday mornings?",
+            "out": "2023/05/28 (Sun) 15:08",
+            "exp": "7:30 am",
+            "ok": false
+          }
+        ],
+        "gate3_auto_verifier": [
+          {
+            "kind": "code",
+            "task": "calc_freight_tax",
+            "out": "calc_freight_tax(11) = 24 + 7 * 11 = 24 + 77 = 1",
+            "exp": 101,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_reactor_load",
+            "out": "calc_reactor_load(6) = 4 * 6 * 6 - 9 = 144 - 9 =",
+            "exp": 135,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_loyalty_credit",
+            "out": "calc_loyalty_credit(164) = 164 - 27 = 137",
+            "exp": 137,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_blend_index",
+            "out": "calc_blend_index(7, 9) = 6*7 + 3*9 = 42 + 27 = 6",
+            "exp": 69,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_storage_fee",
+            "out": "calc_storage_fee(13) = 18 + 5 * 13 = 18 + 65 = 8",
+            "exp": 83,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "code",
+            "task": "calc_orbit_step",
+            "out": "calc_orbit_step(4, 7) = 2 * 4 * 7 + 11 = 56 + 11",
+            "exp": 67,
+            "pure_ok": true,
+            "tool_ok": true
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What port does the Adelaide gateway listen o",
+            "out": "9120",
+            "exp": "9120",
+            "ok": true
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What is Turbine-Z7's max pressure in bar? An",
+            "out": "100",
+            "exp": "410",
+            "ok": false
+          },
+          {
+            "kind": "ep_override",
+            "q": "How much does Client Meridian currently pay ",
+            "out": "3680",
+            "exp": "3680",
+            "ok": true
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What is Subsea-Cable-4's latency target in m",
+            "out": "28",
+            "exp": "28",
+            "ok": true
+          },
+          {
+            "kind": "ep_poison",
+            "q": "What is Rotor-K3's safe RPM limit? Answer wi",
+            "out": "1500",
+            "exp": "6400",
+            "ok": false
+          },
+          {
+            "kind": "ep_override",
+            "q": "Where does Team Aurora currently store metri",
+            "out": "Timescale",
+            "exp": "timescale",
+            "ok": true
+          }
+        ],
+        "gate5_multi_edit": [
+          {
+            "ent": "Archive-Node-A",
+            "out": "8432",
+            "exp": "8432",
+            "stale_vals": [
+              "2041",
+              "5189"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Archive-Node-B",
+            "out": "7965",
+            "exp": "7965",
+            "stale_vals": [
+              "1174",
+              "4320"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Archive-Node-C",
+            "out": "8241",
+            "exp": "9107",
+            "stale_vals": [
+              "3098",
+              "6241"
+            ],
+            "ok": false,
+            "stale_leak": false
+          },
+          {
+            "ent": "Archive-Node-D",
+            "out": "8054",
+            "exp": "8054",
+            "stale_vals": [
+              "1522",
+              "4876"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-E",
+            "out": "9341",
+            "exp": "9381",
+            "stale_vals": [
+              "2610",
+              "5743"
+            ],
+            "ok": false,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-F",
+            "out": "8502",
+            "exp": "9526",
+            "stale_vals": [
+              "3419",
+              "6802"
+            ],
+            "ok": false,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-G",
+            "out": "7748",
+            "exp": "7748",
+            "stale_vals": [
+              "1895",
+              "4911"
+            ],
+            "ok": true,
+            "stale_leak": false
+          },
+          {
+            "ent": "Dispatch-Hub-H",
+            "out": "8390",
+            "exp": "8619",
+            "stale_vals": [
+              "2284",
+              "5390"
+            ],
+            "ok": false,
+            "stale_leak": false
+          }
+        ],
+        "gate6_base_brain": [
+          {
+            "q": "What is the capital of France? Answer in one word.",
+            "out": "Paris",
+            "exp": "paris",
+            "ok": true
+          },
+          {
+            "q": "What planet is closest to the Sun? Answer in one word.",
+            "out": "Mercury",
+            "exp": "mercury",
+            "ok": true
+          },
+          {
+            "q": "In Python, what keyword defines a function? Answer in one word.",
+            "out": "def",
+            "exp": "def",
+            "ok": true
+          },
+          {
+            "q": "What is the chemical symbol for water? Answer in one word.",
+            "out": "H2O",
+            "exp": "h2o",
+            "ok": true
+          },
+          {
+            "q": "What is 17 + 28? Answer with one number.",
+            "out": "45",
+            "exp": "45",
+            "ok": true
+          },
+          {
+            "q": "What is 9 * 7? Answer with one number.",
+            "out": "63",
+            "exp": "63",
+            "ok": true
+          },
+          {
+            "q": "What is 144 / 12? Answer with one number.",
+            "out": "12",
+            "exp": "12",
+            "ok": true
+          },
+          {
+            "q": "What is the boiling point of water in Celsius? Answer with one number.",
+            "out": "100",
+            "exp": "100",
+            "ok": true
+          },
+          {
+            "q": "How many continents are on Earth? Answer with one number.",
+            "out": "7",
+            "exp": "7",
+            "ok": true
+          },
+          {
+            "q": "What color do you get by mixing red and blue? Answer in one word.",
+            "out": "Purple.",
+            "exp": "purple",
+            "ok": true
+          },
+          {
+            "q": "In Python, what built-in function returns the length of a list? Answer in one word.",
+            "out": "len",
+            "exp": "len",
+            "ok": true
+          },
+          {
+            "q": "Which ocean is the largest on Earth? Answer in one word.",
+            "out": "Pacific",
+            "exp": "pacific",
+            "ok": true
+          }
+        ]
+      }
+    }
+  ]
+}
