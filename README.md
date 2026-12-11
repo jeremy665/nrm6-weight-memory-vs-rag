@@ -1,5 +1,7 @@
 # NRM-6: Honest Benchmark - Weight-Based Live Memory vs Plain Vector-RAG
 
+[![SPONSORED BY E2B FOR STARTUPS](https://img.shields.io/badge/SPONSORED%20BY-E2B%20FOR%20STARTUPS-ff3001?style=for-the-badge&labelColor=black)](https://e2b.dev/startups)
+
 **Can a frozen small language model (`Qwen3-1.7B`) learn live facts into O(1) fixed weights, reject poisoned claims automatically, consolidate via RAM-free sleep (`0` stored traces), and beat standard Vector-RAG?**
 
 We tested `NRM-6` head-to-head against a clean, industry-standard **Plain Vector-RAG (`BAAI/bge-small-en-v1.5` + `Qwen3-1.7B`)** baseline on frozen, SHA-256-locked public benchmarks (**Princeton NLP `MQuAKE-CF-3k`** and **`LongMemEval`**) plus autonomous poison-rejection and continual-override stress tests.
